@@ -56,4 +56,15 @@
   });
 
   form.addEventListener('input', () => { sent.hidden = true; });
+
+  // "Message me on WhatsApp" buttons go to the form first, so the message is ready-made.
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-to-form]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      form.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      const first = field('f-name');
+      setTimeout(() => first.focus({ preventScroll: true }), reduce ? 0 : 450);
+    });
+  });
 }
