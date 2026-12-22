@@ -33,7 +33,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 /* Header */
 .top{background:var(--white);border-bottom:1px solid var(--line)}
 .top-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-top:14px;padding-bottom:14px}
-.brand{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand-mark{width:44px;height:44px;flex:none;display:block}
+.brand-text{display:flex;flex-direction:column;gap:2px}
 .brand:hover{color:var(--ink)}
 .brand-name{font-size:20px;font-weight:700}
 .brand-sub{font-size:13px;color:var(--muted)}
