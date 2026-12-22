@@ -15,7 +15,7 @@ Later option: once she has a mailbox on her own domain, a small PHP mail handler
 
 ## Before launch
 1. Fill or remove every highlighted placeholder (search the HTML for `class="todo"`, or look for yellow boxes on the page):
-   - main photo: `photos/dolores-main.jpg` is Nathan's pick (Dec 21); a plain, facing-camera photo in scrubs would still suit families best
+   - main photo: `photos/dolores-scrubs.jpg` (restored Dec 22 at Nathan's ask; masked and side-on), so a plain, facing-camera photo in scrubs would still suit families best
    - accrediting body and year: left off the page on purpose. Add them only once her certificate shows them (no US accreditor was found for the college; it is TVETA-registered)
    - first aid / CPR expiry
    - other languages
