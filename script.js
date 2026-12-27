@@ -1,5 +1,5 @@
 // Contact form: turns the answers into a WhatsApp message to Dolores.
-// Nothing is stored or sent to a server; the family sends the message themselves.
+// The family sends the message themselves. If ADMIN_URL is set, a private copy is also saved in her admin app.
 {
   const WHATSAPP = '254117218868';
   const form = document.getElementById('callForm');
@@ -9,6 +9,23 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   const field = id => document.getElementById(id);
+
+  // Admin app address, for example 'https://example.up.railway.app'. While it is empty the form
+  // only opens WhatsApp, as before. Once set, each request is also saved privately in the admin app.
+  const ADMIN_URL = '';
+  let lastSaved = '';
+  function saveCopy(data) {
+    if (!ADMIN_URL) return;
+    const body = JSON.stringify(Object.assign({ site: 'solo', website: field('f-website') ? field('f-website').value : '' }, data));
+    if (body === lastSaved) return; // the same request twice in a row is saved once
+    lastSaved = body;
+    // text/plain keeps this a simple request (no extra browser check). It never blocks the WhatsApp step.
+    fetch(ADMIN_URL.replace(/\/$/, '') + '/api/requests', {
+      method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, keepalive: true,
+    }).catch(() => {});
+  }
+  const saveNote = field('saveNote');
+  if (saveNote && ADMIN_URL) saveNote.hidden = false;
 
   function setError(id, msg) {
     const input = field('f-' + id);
@@ -50,6 +67,7 @@
     if (v('start')) lines.push('Care to start: ' + v('start'));
     lines.push('Help needed: ' + v('help'));
 
+    saveCopy({ name: v('name'), phone: v('phone'), area: v('area'), start: v('start'), help: v('help') });
     waLink.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(lines.join('\n'));
     sent.hidden = false;
     waLink.focus();

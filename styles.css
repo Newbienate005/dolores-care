@@ -129,3 +129,6 @@ input[aria-invalid=true]{border-color:#B3261E}
   .dock-call{background:var(--white);color:var(--ink);border:1px solid #C9D1CC}
   .foot{padding-bottom:104px}
 }
+
+/* Spam trap for the admin app: hidden from people, left empty by them. */
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
