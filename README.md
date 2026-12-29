@@ -19,8 +19,7 @@ Later option: once she has a mailbox on her own domain, a small PHP mail handler
    - accrediting body and year: left off the page on purpose. Add them only once her certificate shows them (no US accreditor was found for the college; it is TVETA-registered)
    - replace the draft bio with her own words (marked DRAFT BIO in the HTML)
    - reviews: section removed Dec 29 until real families give written permission; restore it from commit 118a7af when they do
-   - email address
-2. Remove `<meta name="robots" content="noindex">` from `index.html` so Google can list the site.
+2. Done Dec 29: the noindex tag is removed, so Google can list the site. The email line was dropped at Nathan's ask.
 3. Read every page once more for the word "nurse": it may only appear where it says she is not one.
 
 ## Rules this site follows
