@@ -17,11 +17,8 @@ Later option: once she has a mailbox on her own domain, a small PHP mail handler
 1. Fill or remove every highlighted placeholder (search the HTML for `class="todo"`, or look for yellow boxes on the page):
    - photos: `dolores-masked.jpg` (top) and `dolores-at-work.jpg` (About) are Nathan's picks (Dec 22); both hide her face, so a clear, unmasked photo in scrubs would still suit families best
    - accrediting body and year: left off the page on purpose. Add them only once her certificate shows them (no US accreditor was found for the college; it is TVETA-registered)
-   - first aid / CPR expiry
-   - other languages
-   - rates, or "rates on request"
-   - replace the draft bio with her own words (marked DRAFT BIO in the HTML), where she gained her year of experience, and the kinds of clients
-   - 2 or 3 real reviews with written permission (or remove the Reviews section and its menu link)
+   - replace the draft bio with her own words (marked DRAFT BIO in the HTML)
+   - reviews: section removed Dec 29 until real families give written permission; restore it from commit 118a7af when they do
    - email address
 2. Remove `<meta name="robots" content="noindex">` from `index.html` so Google can list the site.
 3. Read every page once more for the word "nurse": it may only appear where it says she is not one.
